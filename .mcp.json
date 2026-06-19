@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "finsharpe-gpt": {
+      "type": "http",
+      "url": "https://finsharpe-mcp.up.railway.app/mcp"
+    },
+    "finsharpe-filings": {
+      "type": "http",
+      "url": "https://finsharpe-mcp.up.railway.app/filings/mcp"
+    },
+    "finsharpe-screener": {
+      "type": "http",
+      "url": "https://finsharpe-screener-mcp-production.up.railway.app/mcp"
+    },
+    "finsharpe-quant": {
+      "type": "http",
+      "url": "https://finsharpe-quant-production.up.railway.app/mcp"
+    },
+    "finsharpe-backtesting": {
+      "type": "http",
+      "url": "https://finsharpe-bactesting-production.up.railway.app/mcp"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "finsharpe-mcp",
+  "version": "0.1.0",
+  "description": "Bundles FinSharpe's five hosted MCP servers for Indian capital-markets work into one Claude Code plugin.",
+  "author": {
+    "name": "FinSharpe"
+  },
+  "keywords": [
+    "finsharpe",
+    "mcp",
+    "finance",
+    "indian-markets",
+    "capital-markets",
+    "backtesting",
+    "screener",
+    "quant",
+    "filings"
+  ]
+}

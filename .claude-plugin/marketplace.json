@@ -1,0 +1,17 @@
+{
+  "name": "finsharpe",
+  "owner": {
+    "name": "FinSharpe"
+  },
+  "metadata": {
+    "description": "Private marketplace for FinSharpe's Claude Code plugins.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "finsharpe-mcp",
+      "source": "./",
+      "description": "Bundles FinSharpe's five hosted MCP servers for Indian capital-markets work into one Claude Code plugin."
+    }
+  ]
+}

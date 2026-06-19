@@ -9,9 +9,9 @@
   },
   "plugins": [
     {
-      "name": "finsharpe-mcp",
+      "name": "finsharpe",
       "source": "./",
-      "description": "Bundles FinSharpe's five hosted MCP servers for Indian capital-markets work into one Claude Code plugin."
+      "description": "Bundles FinSharpe's hosted MCP servers for Indian capital-markets work into one Claude plugin."
     }
   ]
 }

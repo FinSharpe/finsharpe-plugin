@@ -8,6 +8,10 @@
       "type": "http",
       "url": "https://finsharpe-mcp.up.railway.app/filings/mcp"
     },
+    "finsharpe-fno": {
+      "type": "http",
+      "url": "https://finsharpe-mcp.up.railway.app/opstra/mcp"
+    },
     "finsharpe-screener": {
       "type": "http",
       "url": "https://finsharpe-screener-mcp-production.up.railway.app/mcp"

@@ -1,8 +1,8 @@
 # FinSharpe MCP
 
-One Claude Code plugin that bundles FinSharpe's five hosted MCP servers for Indian
-capital-markets work. Install the whole stack with a single command instead of pasting
-five connector URLs.
+One Claude Code plugin that bundles FinSharpe's six hosted MCP servers for Indian
+capital-markets work, plus eight research and advisory skills that know how to use them.
+Install the whole stack with a single command instead of pasting six connector URLs.
 
 ## Install
 
@@ -23,11 +23,12 @@ Run these in Claude Code (the CLI, or the Claude Code interface inside the deskt
   fork, use the full git URL and ensure git access via `gh auth login`, the OS keychain,
   or an SSH key in `ssh-agent`.)
 - **`install finsharpe@finsharpe`** — installs the `finsharpe` plugin from the
-  `finsharpe` marketplace and registers its five MCP servers from `.mcp.json`.
+  `finsharpe` marketplace, registers its six MCP servers from `.mcp.json`, and loads the
+  skills under `skills/`.
   (`plugin-name@marketplace-name` — they share the name here, so it reads doubled.)
 - **`reload-plugins`** — activates the servers in the current session.
 
-Verify the five servers connected with `/mcp`.
+Verify the six servers connected with `/mcp`, and that the skills are listed with `/skills`.
 
 > **Note on "Claude desktop app":** this plugin system is a **Claude Code** feature.
 > The same commands work in Claude Code whether you run it in the terminal or inside the
@@ -41,9 +42,29 @@ Verify the five servers connected with `/mcp`.
 | --- | --- |
 | `finsharpe-gpt` | FinSharpeGPT (tradekit) — endpoint discovery, scanners, symbol resolution, market overview, stock & MF reports. |
 | `finsharpe-filings` | Semantic retrieval over Indian-listed-company filings — concall transcripts, investor presentations, and annual reports. |
+| `finsharpe-fno` | Options analytics for the Indian F&O market — option chain, payoff and greeks, market-wide positioning, FII/DII flows, strategy screener. |
 | `finsharpe-screener` | Equity and mutual-fund screening — strategies, columns, industries, and symbol/scheme resolution. |
 | `finsharpe-quant` | Portfolio quant — covariance, efficient frontier, return/risk metrics, and optimizers (HRP, HERC, NCO, risk budgeting, etc.). |
 | `finsharpe-backtesting` | Signal and optimizer backtests, walk-forward cross-validation, and run comparison/inspection. |
+
+## Skills
+
+Eight skills ship under `skills/`. Each is a `SKILL.md` that Claude loads on demand when the
+request matches its description, so you rarely need to invoke them by name.
+
+| Skill | What it does |
+| --- | --- |
+| `stock-analyst` | Single-stock research workflow for NSE names: fundamentals, scores, technicals, ownership, filings, red-flag screen, and 2-3 way comparisons. |
+| `mf-analyst` | Mutual-fund scheme notes and category scans: holdings history, manager behaviour, TRI benchmark check, overlap. |
+| `etf-analyst` | ETF and index-fund analysis: tracking error and difference, iNAV premium/discount, liquidity, AUM, international-ETF risks. |
+| `portfolio-xray` | Whole-portfolio diagnosis: concentration, fund overlap, quality screen, risk contributions, cost drag, gap to target allocation. |
+| `market-summary` | Morning brief, end-of-day wrap, weekly note, or event commentary from market overview, breadth, FII/DII flows, and derivatives positioning. |
+| `client-communications` | Client-facing emails, review summaries, and explainer notes with the right tone and compliance posture. |
+| `finsharpe-report-studio` | Renders branded or white-labelled PDF, Word, deck, and workbook deliverables to the FinSharpe design system. |
+| `system-instructions-builder` | Turns a recurring workflow into a reusable SKILL.md, Project instructions, system prompt, or agent spec in house conventions. |
+
+Skills refer to tools as `server:tool` (for example `finsharpe-gpt:resolve_symbols`), matching
+the server names in `.mcp.json`.
 
 ## Cowork
 
@@ -52,9 +73,12 @@ instead of going through the marketplace.
 
 ## Authentication
 
-The five servers are open HTTP today, so no credentials are required out of the box.
-When a server is put behind auth, add a `headers` block to that server's entry in
-`.mcp.json`:
+All six servers sit behind OAuth. On first use, run `/mcp`, pick a server, and choose
+**Authenticate** — Claude Code opens the browser login, stores the token, and reconnects.
+No credentials go in the repo.
+
+If you are given a static API token instead, add a `headers` block to that server's entry
+in `.mcp.json`:
 
 ```json
 {

@@ -3,11 +3,11 @@ name: market-summary
 description: >-
   Produce a data-grounded Indian market summary at any cadence: morning brief, end-of-day wrap,
   weekly note, or event-driven commentary. Pulls the market overview, advance-decline breadth,
-  institutional (FII/DII) flows and derivatives positioning from the FinSharpe MCP toolkit and
+  institutional (FII/DII) flows and derivatives positioning from the Finsharpe MCP toolkit and
   composes it for the chosen audience and channel. Use this skill whenever the user asks "what's
   happening in the market", "market update", "how did markets do today/this week", "morning
   brief", "FII flows", "market positioning", or wants market commentary drafted for clients or a
-  newsletter — even a casual "kya chal raha hai market mein". Do NOT use for single-stock news
+  newsletter - even a casual "kya chal raha hai market mein". Do NOT use for single-stock news
   (stock-analyst) or fund questions (mf-analyst).
 ---
 
@@ -30,11 +30,11 @@ fetches first, writes second, and always states what window the data covers.
 
 ### 1. Fetch the picture
 Pull in parallel, scaled to the ask:
-- **Overview and breadth**: `finsharpe-gpt:get_market_overview` — index summary and
+- **Overview and breadth**: `finsharpe-gpt:get_market_overview` - index summary and
   advance-decline data. Breadth vs headline divergence is often the actual story.
-- **Institutional flows**: `finsharpe-fno:opstra_institutional_flows` — what FIIs and DIIs
+- **Institutional flows**: `finsharpe-fno:opstra_institutional_flows` - what FIIs and DIIs
   bought/sold and how they are positioned.
-- **Positioning and volatility**: `finsharpe-fno:opstra_market_positioning` — open interest and
+- **Positioning and volatility**: `finsharpe-fno:opstra_market_positioning` - open interest and
   volatility read for context on how the move is being traded.
 - **Sector/cross-section colour** (weekly notes): `finsharpe-gpt:get_analytics` on sector or
   index groups (`find_predefined_groups`) for leaders/laggards over the window.
@@ -52,7 +52,7 @@ extremes, a sector rotation. Lead with that; the numbers support it.
 **Formats:**
 - **Morning/EOD brief (internal or personal use)**: 5-8 tight lines. Headline move, breadth,
   flows, positioning note, what to watch today.
-- **Client WhatsApp update**: hand the facts to **client-whatsapp-comms** — it owns tone and the
+- **Client WhatsApp update**: hand the facts to **client-whatsapp-comms** - it owns tone and the
   anti-AI-tell pass. Give it the fetched facts, not a finished report to shrink.
 - **Newsletter / weekly note paragraph(s)**: 150-300 words of prose, mechanism-led, figures
   inline. No bullet walls.

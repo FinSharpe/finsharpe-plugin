@@ -1,8 +1,8 @@
-# Privacy Policy — FinSharpe MCP plugin
+# Privacy Policy - Finsharpe MCP plugin
 
 _Last updated: 19 June 2026_
 
-This policy describes how the **FinSharpe MCP** Claude Code plugin handles data. It
+This policy describes how the **Finsharpe MCP** Claude Code plugin handles data. It
 covers the plugin distributed in this repository and the hosted MCP services it connects
 to. It does not cover Claude Code itself or the Claude client, which are governed by
 Anthropic's own policies.
@@ -19,10 +19,10 @@ transmit any data.
 None on your machine beyond the configuration files themselves. The plugin does not write
 logs, profiles, identifiers, or usage data locally.
 
-## Data sent to FinSharpe services
+## Data sent to Finsharpe services
 
 When you invoke one of the bundled MCP tools, Claude Code sends your request over HTTPS to
-the corresponding FinSharpe-hosted MCP server:
+the corresponding Finsharpe-hosted MCP server:
 
 | Server | Endpoint |
 | --- | --- |
@@ -32,12 +32,12 @@ the corresponding FinSharpe-hosted MCP server:
 | finsharpe-quant | `https://finsharpe-quant-production.up.railway.app/mcp` |
 | finsharpe-backtesting | `https://finsharpe-bactesting-production.up.railway.app/mcp` |
 
-Each request carries the tool arguments you (or Claude on your behalf) provide — for
+Each request carries the tool arguments you (or Claude on your behalf) provide - for
 example, ticker symbols, screening criteria, portfolio inputs, or filing search queries.
 These services are hosted on Railway. As with any HTTP service, the servers and their
 hosting provider may process and log standard request data such as the request payload,
 timestamp, and originating IP address for the purpose of operating, securing, and
-improving the service. FinSharpe does not use this data for advertising and does not sell
+improving the service. Finsharpe does not use this data for advertising and does not sell
 it.
 
 ## Authentication tokens
@@ -50,8 +50,8 @@ plugin never persists it.
 
 ## Third parties
 
-- **Anthropic / Claude Code** — the client that runs the plugin and routes your requests.
-- **Railway** — the platform hosting the FinSharpe MCP servers.
+- **Anthropic / Claude Code** - the client that runs the plugin and routes your requests.
+- **Railway** - the platform hosting the Finsharpe MCP servers.
 
 These parties process data under their own privacy terms.
 
@@ -63,6 +63,6 @@ These parties process data under their own privacy terms.
 
 ## Contact
 
-For privacy questions or requests regarding data handled by the FinSharpe MCP services,
-contact FinSharpe at the address listed on the project homepage:
+For privacy questions or requests regarding data handled by the Finsharpe MCP services,
+contact Finsharpe at the address listed on the project homepage:
 <https://github.com/FinSharpe/finsharpe-plugin>.

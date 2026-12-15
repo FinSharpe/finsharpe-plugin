@@ -1,6 +1,6 @@
-# FinSharpe Design System (design-system.md)
+# Finsharpe Design System (design-system.md)
 
-Brand tokens, typography, layout and build settings for all FinSharpe deliverables. In white-label
+Brand tokens, typography, layout and build settings for all Finsharpe deliverables. In white-label
 mode, substitute the partner's primary and accent colours and logo while keeping this layout,
 spacing and type hierarchy.
 

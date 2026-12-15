@@ -1,28 +1,28 @@
 ---
 name: finsharpe-report-studio
 description: >-
-  Render white-labelled, brand-consistent FinSharpe deliverables: IPS, financial plan report,
+  Render white-labelled, brand-consistent Finsharpe deliverables: IPS, financial plan report,
   risk-profile summary, allocation and product one-pagers, review decks, plus research
   deliverables (equity research notes, MF and ETF reports, portfolio X-ray reports, market
-  briefings from the analysis skills), all built to the FinSharpe design system (cream, forest
+  briefings from the analysis skills), all built to the Finsharpe design system (cream, forest
   green, gold; Fraunces / Inter / IBM Plex Mono) with optional white-labelling to a partner's
   branding. Use this skill whenever the user wants to "produce the report", "make it look
   professional", "brand this", "white-label it", "build the client PDF / deck", or turn any
   planning or analysis output into a polished document. Trigger it as the final stage after
-  ips-builder or any analysis skill, whenever a FinSharpe-branded PDF, Word doc, deck or workbook
+  ips-builder or any analysis skill, whenever a Finsharpe-branded PDF, Word doc, deck or workbook
   is the deliverable. It owns palette, fonts, layout, cover pages, PDF build settings, the
   research provenance footer, and the no-em-dash house style.
 ---
 
-# FinSharpe Report Studio
+# Finsharpe Report Studio
 
 Final stage. Takes the structured content from any upstream skill and renders it as a polished,
 brand-consistent, white-labelled deliverable. It owns look and feel; upstream skills own content.
 
 Two branding modes:
-- **FinSharpe-branded**: the default house identity (palette, type, logo lockup).
+- **Finsharpe-branded**: the default house identity (palette, type, logo lockup).
 - **White-label**: swap in a partner or client-firm identity (their logo, name, and optionally
-  their colours/fonts) while keeping FinSharpe's layout quality. Ask which mode before building,
+  their colours/fonts) while keeping Finsharpe's layout quality. Ask which mode before building,
   and collect the partner assets (logo, firm name, colour overrides) if white-labelling.
 
 ## Inputs
@@ -38,11 +38,11 @@ If handed loose content, structure it first, then render.
 ### 1. Read the design system and confirm branding mode
 Read `references/design-system.md` now. It holds the palette, typography, layout grid, component
 patterns, cover-page spec, chart styling, and the technical build settings. Then confirm with the
-user: FinSharpe-branded or white-label, and which document(s) to produce.
+user: Finsharpe-branded or white-label, and which document(s) to produce.
 
 ### 2. Pick the format and the underlying skill
 Choose the deliverable format and delegate the mechanics to the matching document skill, applying
-the FinSharpe design tokens throughout:
+the Finsharpe design tokens throughout:
 - IPS, financial plan report, review note -> a formal document. Use the **docx** skill for Word
   or the **pdf** skill (HTML + Playwright) for PDF. Prefer PDF for signed client deliverables.
 - One-pagers, allocation and product summaries, review decks -> **pptx** for a deck, or an
@@ -62,7 +62,7 @@ Enforce, without exception:
 - Layout: generous margins, clear hierarchy, one idea per section, tables and charts styled per
   the reference. Cover page with client name, document title, date, adviser/firm lockup, and a
   confidentiality line.
-- Charts: use the FinSharpe chart styling (palette-consistent, minimal chrome, mono data labels).
+- Charts: use the Finsharpe chart styling (palette-consistent, minimal chrome, mono data labels).
 
 ### 4. Build, then quality-check
 - PDF: render with Playwright using the `--no-sandbox` flag (required in this environment).
@@ -95,7 +95,7 @@ the user needs the file.
 
 ## Research-report specifics
 Research deliverables carry, in addition to the design system:
-- A **provenance footer** on the cover or first page: "All figures sourced from FinSharpe
+- A **provenance footer** on the cover or first page: "All figures sourced from Finsharpe
   analytics and exchange/NSE filings as of [date]." Every report states its data as-of date.
 - The **AI-usage disclosure** line (per house policy for client-facing PDFs).
 - The **factual-analysis statement**: this report contains factual analysis only; no investment
@@ -112,5 +112,5 @@ Research deliverables carry, in addition to the design system:
 - Confidentiality line on every client document; treat all client data as PII.
 
 ## House style (enforced here for the whole pipeline)
-No em dashes. INR. Fraunces / Inter / IBM Plex Mono (Calibri for Excel). FinSharpe palette unless
+No em dashes. INR. Fraunces / Inter / IBM Plex Mono (Calibri for Excel). Finsharpe palette unless
 white-labelled. Playwright `--no-sandbox` for PDF. `recalc.py` after every workbook build.

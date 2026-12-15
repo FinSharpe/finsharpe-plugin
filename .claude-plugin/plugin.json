@@ -1,9 +1,9 @@
 {
   "name": "finsharpe",
   "version": "0.2.0",
-  "description": "FinSharpe's hosted MCP servers for Indian capital-markets work plus eight research and advisory skills (stock, MF, ETF, portfolio X-ray, market summary, client comms, report studio, instructions builder) in one Claude Code plugin.",
+  "description": "Finsharpe's hosted MCP servers for Indian capital-markets work plus eight research and advisory skills (stock, MF, ETF, portfolio X-ray, market summary, client comms, report studio, instructions builder) in one Claude Code plugin.",
   "author": {
-    "name": "FinSharpe"
+    "name": "Finsharpe"
   },
   "homepage": "https://github.com/FinSharpe/finsharpe-plugin",
   "repository": "https://github.com/FinSharpe/finsharpe-plugin",

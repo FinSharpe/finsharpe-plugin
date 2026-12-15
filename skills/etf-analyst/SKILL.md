@@ -7,7 +7,7 @@ description: >-
   international ETFs in India (unit-creation suspensions under overseas investment limits, wide
   premiums). Use this skill whenever the user asks about an ETF, index fund, "passive fund",
   tracking error, premium/discount, "ETF vs index fund", gold or silver ETFs, or international
-  ETFs like MAHKTECH/MON100 — even if they call it just "a fund", if the vehicle is passive this
+  ETFs like MAHKTECH/MON100 - even if they call it just "a fund", if the vehicle is passive this
   skill applies. Do NOT use for actively managed mutual funds (mf-analyst) or single stocks
   (stock-analyst).
 ---
@@ -72,7 +72,7 @@ do not pick for them.
 ## Output
 
 ```
-# [ETF name] — Passive Vehicle Note
+# [ETF name] - Passive Vehicle Note
 Data as of [date]. Underlying index: [index, TRI]. AUM: [x]. TER: [x].
 ## Replication quality   (tracking difference, tracking error)
 ## Trading reality       (premium/discount, liquidity, impact cost)

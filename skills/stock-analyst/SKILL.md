@@ -1,20 +1,20 @@
 ---
 name: stock-analyst
 description: >-
-  Run the full FinSharpe single-stock research workflow for any NSE-listed company: resolve the
-  symbol, pull fundamentals, scores, technicals and institutional ownership from the FinSharpe MCP
+  Run the full Finsharpe single-stock research workflow for any NSE-listed company: resolve the
+  symbol, pull fundamentals, scores, technicals and institutional ownership from the Finsharpe MCP
   toolkit, check recent filings, run the red-flag screen (PAT growth, leverage, pledging, cash
   conversion), and produce a factual research note or branded report. Also handles head-to-head
   stock comparisons (2-3 names, aligned metrics, no winner declared). Use this skill whenever the
   user names a stock and wants analysis, research, a deep dive, a "view", fundamentals, a health
-  check, red flags, "what's going on with X", or a comparison like "X vs Y" — even if they don't
+  check, red flags, "what's going on with X", or a comparison like "X vs Y" - even if they don't
   say "research" or "report" explicitly. Do NOT use for portfolio-level questions (portfolio-xray),
   mutual funds or ETFs (mf-analyst / etf-analyst), or options positioning (that is F&O analysis).
 ---
 
 # Stock Analyst
 
-Single-stock research the FinSharpe way: every number fetched, every claim traceable, no
+Single-stock research the Finsharpe way: every number fetched, every claim traceable, no
 recommendations. The output is a factual research note, not a tip.
 
 ## House rules (non-negotiable)
@@ -37,14 +37,14 @@ guess a ticker. If resolution is ambiguous, show the candidates and ask.
 ### 2. Fetch in parallel
 Pull these in the same turn where the tools allow:
 - **Fundamentals and scores**: `finsharpe-gpt:get_analytics` for the stock (fundamentals,
-  FinSharpe scores, performance/ranking context). Use `search_analytics` first if unsure which
+  Finsharpe scores, performance/ranking context). Use `search_analytics` first if unsure which
   table holds what you need.
 - **Screening context**: `finsharpe-screener:screen_equities` filtered to the stock's industry
   for peer context (valuation and growth percentiles within the industry, not absolutes in a
   vacuum).
-- **Institutional footprint**: `finsharpe-gpt:mf_stock_ownership` — which funds hold it and
+- **Institutional footprint**: `finsharpe-gpt:mf_stock_ownership` - which funds hold it and
   whether they are adding or trimming.
-- **Filings**: `finsharpe-filings:search_filings` for the last 2-3 quarters — results, concalls,
+- **Filings**: `finsharpe-filings:search_filings` for the last 2-3 quarters - results, concalls,
   credit rating actions, pledge disclosures, resignations, order wins. Pull full text via
   `get_filing_text` only for filings that look material.
 
@@ -63,10 +63,10 @@ Structure (adapt depth to the ask; a quick question gets a paragraph, "deep dive
 note):
 
 ```
-# [Company] ([SYMBOL]) — Research Note
-Data as of [date]. Sources: FinSharpe analytics, NSE filings.
+# [Company] ([SYMBOL]) - Research Note
+Data as of [date]. Sources: Finsharpe analytics, NSE filings.
 ## Snapshot          (what the company does, market cap tier, industry position)
-## Fundamentals      (growth, margins, returns — with peer percentile context)
+## Fundamentals      (growth, margins, returns - with peer percentile context)
 ## Ownership & flows (institutional holders, direction of change)
 ## Red-flag screen   (each check, pass or flag, with the number behind it)
 ## Recent filings    (material events, dated)
@@ -80,7 +80,7 @@ recommend one over the other.
 
 ### 6. Render (optional)
 - For an interactive report, call `finsharpe-gpt:render_stock_report`.
-- For a branded PDF deliverable, hand the structured note to **finsharpe-report-studio** — it owns
+- For a branded PDF deliverable, hand the structured note to **finsharpe-report-studio** - it owns
   the design system and disclosure blocks. Do not restyle by hand.
 
 ## When data conflicts
